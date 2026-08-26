@@ -1,0 +1,37 @@
+:delay 1.4s;
+:local username "$user";
+:local addre [/ip hotspot active get [find user=$username] address];
+:delay 0.5s;
+:local speed "";
+:foreach i in=[/ip firewall address-list find address="$addre"] do={
+  :local listname [/ip firewall address-list get $i list];
+  :set $speed $listname;
+  :delay 0.5s;
+}
+:if ($speed != "") do={
+  :foreach i in=[/queue simple find target="$addre/32"] do={
+    /queue simple remove $i;
+    :delay 0.5s;
+  };
+  :local firstQueue [/queue simple get number=0 name];
+  :delay 0.5s;
+  :if ($speed = "Economic Speed") do={
+    /queue simple add limit-at=768K/1M max-limit=768K/1M name="<hotspot-$username>" target="$addre/32" place-before=$firstQueue comment="$speed/$username :\DE\C7\E3 \E5\D0\C7 \C7\E1\E3\D3\CA\CE\CF\E3 \C8\C3\CE\CA\ED\C7 \D3\D1\DA\C9";
+    :delay 0.5s;
+  };
+  :if ($speed = "Medium Speed") do={
+    /queue simple add limit-at=1M/2M max-limit=1M/2M name="<hotspot-$username>" target="$addre/32" place-before=$firstQueue comment="$speed/$username :\DE\C7\E3 \E5\D0\C7 \C7\E1\E3\D3\CA\CE\CF\E3 \C8\C3\CE\CA\ED\C7 \D3\D1\DA\C9";
+    :delay 0.5s;
+  };
+  :if ($speed = "High Speed") do={
+    /queue simple add limit-at=2M/5M max-limit=2M/5M name="<hotspot-$username>" target="$addre/32" place-before=$firstQueue comment="$speed/$username :\DE\C7\E3 \E5\D0\C7 \C7\E1\E3\D3\CA\CE\CF\E3 \C8\C3\CE\CA\ED\C7 \D3\D1\DA\C9";
+    :delay 0.5s;
+  };
+  :if ($speed = "Strong Speed") do={
+    /queue simple add limit-at=5M/10M max-limit=5M/10M name="<hotspot-$username>" target="$addre/32" place-before=$firstQueue comment="$speed/$username :\DE\C7\E3 \E5\D0\C7 \C7\E1\E3\D3\CA\CE\CF\E3 \C8\C3\CE\CA\ED\C7 \D3\D1\DA\C9";
+    :delay 0.5s;
+  };
+} else={
+    :log info "(username) || \E1\E3 \ED\DE\E3 \C7\E1\E4\D9\C7\E3 \C8\CA\D8\C8\ED\DE \C7\E1\D3\D1\DA\C9 \C7\E1\CA\ED \C7\CE\CA\C7\D1\E5\C7 \E5\D0\C7 \C7\E1\E3\D3\CA\CE\CF\E3";
+    :delay 0.5s;
+}

@@ -1,0 +1,70 @@
+#####################################################on-login#################################################
+
+{/import MhtrfScripts/MhtrfSpeed;};
+
+####################################################on-logout#################################################
+
+:local addip $address;
+:foreach i in=[/queue simple find target="$addip/32"] do={
+/queue simple remove $i;
+}
+/ip firewall address-list remove [find address=$addip];
+
+###########################################################################################
+
+
+
+
+
+
+
+
+##################################################### raw #################################################
+
+/ip firewall raw
+add action=add-src-to-address-list address-list="Economic Speed" address-list-timeout=\
+    none-dynamic chain=prerouting comment="Economic Speed" content=\
+    55987b0d-ca6d-464f-93c8-db9ac4a08888 
+add action=add-src-to-address-list address-list="Medium Speed" address-list-timeout=\
+    none-dynamic chain=prerouting comment="Medium Speed" content=\
+    55987b0d-ca6d-464f-93c8-db9ac4a08000 
+add action=add-src-to-address-list address-list="High Speed" address-list-timeout=\
+    none-dynamic chain=prerouting comment="High Speed" content=\
+    55987b0d-ca6d-464f-93c8-db9ac4a08111 
+add action=add-src-to-address-list address-list="Strong Speed" address-list-timeout=\
+    none-dynamic chain=prerouting comment="Strong Speed" content=\
+    55987b0d-ca6d-464f-93c8-db9ac4a08222
+
+#####################################################################################################
+
+
+
+
+
+##################################################### scheduler #################################################
+
+/system scheduler
+add name=Remove_Static_Queues \
+    on-event=":foreach i in=[/queue simple find dynamic=no] do={\
+    \n  /queue simple remove \$i;\
+    \n}" \
+    policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon \
+    start-time=startup
+
+
+
+
+
+######################################################################################################
+محترف سوريا
+
+www.mhtrfsyria.com
+
+ليـنــــك قنـــاة التليجـــــرام
+https://t.me/technology_syria
+ليــــنك الجـــروب
+https://t.me/mhtrfchat
+بـــوت التواصــل مــع الادمــن
+@technology_syria_bot
+صـفـحـة فـيس بــوك
+https://www.facebook.com/andleeebo/
